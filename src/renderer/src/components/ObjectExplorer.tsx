@@ -131,6 +131,7 @@ export default function ObjectExplorer({ profiles, actions }: Props) {
       className={'tree-row' + (selected === key ? ' selected' : '')}
       style={{ paddingLeft: 6 + depth * 14 }}
       title={opts.title}
+      aria-expanded={opts.twisty ? !!opts.open : undefined}
       onClick={() => {
         setSelected(key)
         opts.onClick?.()
@@ -143,7 +144,7 @@ export default function ObjectExplorer({ profiles, actions }: Props) {
         opts.onContext?.(e)
       }}
     >
-      <span className="twisty">{opts.twisty ? (opts.open ? '▾' : '▸') : ''}</span>
+      <span className={'twisty' + (opts.twisty ? ' chev' + (opts.open ? ' open' : '') : '')} />
       {label}
     </div>
   )

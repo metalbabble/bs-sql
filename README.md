@@ -11,7 +11,7 @@ Intended for experimental / personal / non-production use. Not affiliated with o
 - **Connections**: SQL login, Entra ID via the Azure CLI (`az login`), or Entra ID interactive browser sign-in.
   Add one with a form, by pasting an ADO.NET connection string, or by browsing Azure subscriptions, SQL servers and databases through `az`.
   Saved in the app's userData folder. SQL passwords are encrypted with the OS keychain (Electron `safeStorage`).
-- **Object Explorer**: databases, tables, views, stored procedures and functions, with columns, key and identity markers, and a filter box.
+- **Object Explorer**: databases, tables, views, stored procedures and functions, with columns, key and identity markers, expand/collapse chevrons, and a filter box.
 - **Query tabs**: Monaco T-SQL editor with schema-aware autocomplete (`alias.` gives columns). `GO` / `GO n` batch splitting.
   Multiple result sets, messages (PRINT, row counts, errors), cancel, and clickable error lines.
   Each tab has its own session, so `#temp` tables, `SET` options and open transactions persist between runs.

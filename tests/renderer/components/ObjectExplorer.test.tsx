@@ -90,13 +90,19 @@ describe('ObjectExplorer tree [001/FR-030]', () => {
     expect(screen.getByText('dbo.Orders')).toBeInTheDocument()
     expect(screen.getByText('sales.mstvf')).toBeInTheDocument()
 
+    expect(row('dbo.Orders')).toHaveAttribute('aria-expanded', 'false')
+    expect(row('dbo.Orders').querySelector('.twisty')).toHaveClass('chev')
+    expect(row('dbo.Orders').querySelector('.twisty')).not.toHaveClass('open')
     await userEvent.click(row('dbo.Orders'))
+    expect(row('dbo.Orders')).toHaveAttribute('aria-expanded', 'true')
+    expect(row('dbo.Orders').querySelector('.twisty')).toHaveClass('chev', 'open')
     expect(screen.getByText('OrderId').closest('.tree-row')).toHaveTextContent('🔑OrderId (int, identity, not null)')
     expect(screen.getByText('Note').closest('.tree-row')).toHaveTextContent('▫Note (nvarchar(50), null)')
     expect(row('dbo.Orders')).toHaveClass('selected')
 
     await userEvent.click(row('dbo.GetOrders')) // procedures have no children
-    expect(row('dbo.GetOrders').querySelector('.twisty')).toHaveTextContent('')
+    expect(row('dbo.GetOrders')).not.toHaveAttribute('aria-expanded')
+    expect(row('dbo.GetOrders').querySelector('.twisty')).not.toHaveClass('chev')
 
     await userEvent.click(row('dbo.Orders'))
     expect(screen.queryByText('OrderId')).toBeNull()

@@ -244,13 +244,33 @@ main {
 .tree-row.selected {
   background: #37373d;
 }
+/* Expand/collapse chevron, drawn in CSS so it renders the same in any font. */
 .twisty {
-  width: 12px;
-  display: inline-block;
-  color: var(--muted);
-  font-size: 10px;
-  text-align: center;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+.twisty.chev::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.1s ease;
+}
+.twisty.chev.open::before {
+  margin-left: 0;
+  margin-top: -3px;
+  transform: rotate(45deg);
+}
+.tree-row:hover .twisty.chev::before,
+.az-server:hover .twisty.chev::before {
+  border-color: var(--fg);
 }
 .ico {
   width: 18px;

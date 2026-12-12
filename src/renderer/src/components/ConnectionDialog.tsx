@@ -293,9 +293,13 @@ function AzureBrowser({ onPick }: { onPick: (s: AzSqlServer, db: AzSqlDatabase |
           return (
             <div key={s.name}>
               <div className="az-server">
-                <span className="twisty" onClick={() => toggle(s)}>
-                  {o ? '▾' : '▸'}
-                </span>
+                <span
+                  className={'twisty chev' + (o ? ' open' : '')}
+                  role="button"
+                  aria-label={(o ? 'Collapse ' : 'Expand ') + s.name}
+                  aria-expanded={!!o}
+                  onClick={() => toggle(s)}
+                />
                 <span onClick={() => toggle(s)} className="grow">
                   🖥 {s.name} <span className="muted">({s.resourceGroup})</span>
                 </span>
