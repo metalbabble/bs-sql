@@ -60,7 +60,7 @@ describe('listTests and collectTags', () => {
     write('tests/deep/b.test.tsx', "it('y [20260101-120000/FR-009]')")
     write('tests/c.mjs', "it('not a test file [001/FR-003]')")
     const files = listTests(path.join(root, 'tests'))
-    expect(files.map((f) => path.relative(root, f)).sort()).toEqual(['tests/a.test.ts', path.join('tests', 'deep', 'b.test.tsx')].sort())
+    expect(files.map((f) => path.relative(root, f)).sort()).toEqual([path.join('tests', 'a.test.ts'), path.join('tests', 'deep', 'b.test.tsx')].sort())
     const tags = collectTags(files)
     expect([...tags.keys()].sort()).toEqual(['001/FR-001', '001/FR-002', '20260101-120000/FR-009'])
     expect(tags.get('001/FR-001')).toHaveLength(1)

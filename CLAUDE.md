@@ -50,3 +50,19 @@ npm run dist           # npm run check, then package installers into dist/
 - Generated DDL/DML is shown for review, runs in one `XACT_ABORT` transaction, and quotes identifiers
   and literals via the existing `q()` / `lit()` / `literal()` helpers.
 - Update `README.md` (Features / Notes and limitations) with every user-visible change.
+
+## Cross-platform (macOS, Windows, Linux)
+
+CI runs `npm run check` on all three OSes; keep it green everywhere.
+
+- Paths: build them with `path.join` / `app.getPath(...)`; never hardcode `/`, `~` or `/tmp`. In tests use
+  `os.tmpdir()` and compare paths via `path.join(...)`, not slash-separated string literals.
+- Platform branches: every `process.platform` check is tested with each relevant value faked
+  (see `tests/main/azure.test.ts`). Don't add platform branches without those tests.
+- Child processes: `execFile`/`spawn` with an argument array; Windows CLIs installed as `.cmd` shims
+  (e.g. `az.cmd`) need the `.cmd` name and `shell: true` on Windows only.
+- Keyboard: `e.metaKey || e.ctrlKey` / `monaco.KeyMod.CtrlCmd`; label shortcuts `Ctrl/Cmd+…`.
+- Text: accept `\r\n` wherever text is parsed (SQL scripts, files); the repo itself is LF (`.gitattributes`).
+- npm scripts and git hooks: Node scripts or POSIX `sh` only; no `rm -rf`, `cp`, `VAR=x cmd` or bash-isms.
+- Manual verification (gate 5) states which OS it was done on; changes to platform-specific code are checked
+  on the affected platform.

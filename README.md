@@ -2,7 +2,7 @@
 
 A minimal, SSMS-flavored SQL Server client built with Electron, React, TypeScript and Monaco.
 
-Runs on macOS, Liniux, and Windows.
+Targets macOS, Linux, as well as Windows (untested).
 
 Intended for experimental / personal / non-production use. Not affiliated with or endorsed by Microsoft. SQL Server and SSMS are trademarks of Microsoft Corporation. Use at your own risk.
 

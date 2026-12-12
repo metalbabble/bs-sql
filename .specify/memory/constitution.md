@@ -95,7 +95,17 @@ complete, requirement-linked tests are what make spec-driven changes safe to shi
   (tedious) driver, `@azure/identity`. Changing any of these is a MAJOR architectural decision that
   requires a feature spec and plan.
 - **Platforms**: macOS (dmg), Windows (nsis) and Linux (AppImage) builds via electron-builder.
-  Platform-specific code paths (e.g. `az.cmd` on Windows) MUST be handled explicitly.
+  bs-sql MUST stay usable on all three:
+  - Gates 1–4 MUST pass on macOS, Windows and Linux; CI runs them as a three-OS matrix.
+  - Platform-specific code paths (e.g. `az.cmd` on Windows) MUST be handled explicitly, and every
+    `process.platform` branch MUST be covered by tests that fake each relevant platform value.
+  - File paths MUST be built with path APIs (`path.join`, `app.getPath`, `os.tmpdir`), never with
+    hardcoded separators or POSIX-only locations such as `~` or `/tmp`. This applies to tests too.
+  - npm scripts and git hooks MUST use Node scripts or POSIX `sh` only: no shell utilities
+    (`rm -rf`, `cp`), inline `VAR=x` assignments or bash-isms.
+  - The repository stores text with LF line endings (`.gitattributes`); code that parses text
+    (SQL scripts, files, connection strings) MUST accept CRLF input.
+  - `README.md` MUST state honestly which platforms have been verified manually.
 - **Authentication**: SQL login, Entra ID via Azure CLI, Entra ID interactive browser. Windows
   integrated auth is out of scope unless a future spec adds it.
 - **Sessions**: each query tab owns a dedicated single-connection session so session state persists;
@@ -111,13 +121,15 @@ complete, requirement-linked tests are what make spec-driven changes safe to shi
   fixes and refactors that do not change behavior MAY skip the spec workflow.
 - **Baseline**: `specs/001-baseline/` records the product as it existed when Spec Kit was adopted.
   New specs SHOULD reference the baseline requirement IDs (e.g. "extends FR-012") they change.
-- **Gates** for every change, all run by `npm run check` (and by the pre-push hook and CI):
+- **Gates** for every change. Gates 1–4 are run by `npm run check` (locally by the pre-push hook, and
+  in CI on macOS, Windows and Linux):
   1. `npm run typecheck` MUST pass (application code, tests and scripts).
   2. `npm run test:coverage` MUST pass with 100% per-file coverage (Principle VI).
   3. `npm run check:specs` MUST pass: every enforced requirement has a tagged test.
   4. `npm run build` MUST succeed.
   5. The change MUST be verified manually against a real SQL Server or Azure SQL instance, following
-     the feature's `quickstart.md` when one exists.
+     the feature's `quickstart.md` when one exists. The verification MUST state the OS(es) it was
+     performed on; changes to platform-specific code MUST be verified on the affected platform.
   6. `README.md` MUST be updated for user-visible behavior (Principle V).
 - **Testing**: Vitest with v8 coverage. Main-process and script tests run in Node; renderer tests run
   in jsdom with Testing Library. Template overrides in `.specify/templates/overrides/` make tests a required
@@ -137,4 +149,4 @@ complete, requirement-linked tests are what make spec-driven changes safe to shi
 - `CLAUDE.md` provides runtime guidance for coding agents and MUST stay consistent with this file.
 - Changing coverage thresholds, the spec traceability rules or the CI gates is a constitution amendment.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 1.2.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
