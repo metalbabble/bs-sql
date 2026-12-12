@@ -57,6 +57,18 @@ src/shared/    types shared across processes
 src/renderer/  React UI: explorer, query tab, grid, edit data, designer, connection dialog; sqlgen.ts builds DML/DDL
 ```
 
+## Development workflow
+
+Features are developed spec-first with [Spec Kit](https://github.com/github/spec-kit):
+
+```
+.specify/memory/constitution.md   project principles every plan is checked against
+specs/001-baseline/               spec + plan describing the app as it stands
+specs/NNN-feature/                one folder per new feature (spec, plan, tasks)
+```
+
+With Claude Code: `/speckit-specify <feature description>`, then `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`.
+
 ## License
 
 [MIT](LICENSE). Provided "as is", without warranty of any kind. Not intended for production use.
