@@ -20,7 +20,7 @@ provides the SSMS-style UI and reaches the main process only through a typed `wi
 
 **Storage**: `connections.json` in Electron `userData`; SQL passwords encrypted with `safeStorage`
 
-**Testing**: no automated tests; `npm run typecheck` plus manual verification against a real server
+**Testing**: Vitest + v8 coverage (100% per file), Testing Library/jsdom for the renderer; requirement tags `[001/FR-xxx]` in test titles; plus manual verification against a real server
 
 **Target Platform**: macOS (dmg), Windows (nsis), Linux (AppImage) via electron-builder
 
@@ -44,6 +44,7 @@ The baseline is the reference the constitution was derived from.
 | III. Typed IPC Contract | ✅ | `BsSqlApi` in `shared/types.ts` ↔ `preload/index.ts` ↔ `registerIpc()` |
 | IV. Minimal and Familiar | ✅ | 2 runtime deps; SSMS menu names and shortcuts |
 | V. Honest Limits | ✅ | truncation banner; README "Notes and limitations" |
+| VI. Tested Behavior | ✅ | `tests/` covers every file at 100%; all 29 baseline FRs tagged (`npm run check:specs`) |
 
 ## Key Design Decisions
 
@@ -75,6 +76,20 @@ specs/001-baseline/
 ├── spec.md                  # What the product does today
 ├── plan.md                  # This file: how it is built
 └── checklists/requirements.md
+```
+
+### Tests
+
+```text
+tests/
+├── main/                    # node: db, metadata, auth, azure, store, index (mssql/electron/az faked)
+├── preload/                 # contextBridge channel mapping
+└── renderer/                # jsdom + Testing Library
+    ├── setup.ts             # window.bsSql mock, clipboard stub, jest-dom
+    ├── fakes/               # monaco-editor, @monaco-editor/react, worker stand-ins
+    ├── components/          # one file per component
+    └── *.test.ts(x)         # sqlgen, monaco completion, metaStore/api, entry
+scripts/__tests__/           # spec traceability checker, git hook installer
 ```
 
 ### Source Code (repository root)

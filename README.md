@@ -32,6 +32,8 @@ npm run dev        # dev mode with hot reload
 npm run build && npm start   # run the production build
 npm run dist       # package an installer (dmg / nsis / AppImage) into dist/
 npm run typecheck
+npm test           # unit + component tests (Vitest)
+npm run check      # everything CI checks: typecheck, 100% coverage, spec traceability, build
 ```
 
 Shortcuts: **F5**, **Ctrl/Cmd+Enter** or **Ctrl/Cmd+E** executes (the selection only, if there is one). **Ctrl/Cmd+N** opens a new query. **Ctrl/Cmd+W** closes the tab.
@@ -68,6 +70,10 @@ specs/NNN-feature/                one folder per new feature (spec, plan, tasks)
 ```
 
 With Claude Code: `/speckit-specify <feature description>`, then `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`.
+
+Tests are part of every feature: each source file must stay at 100% coverage, and every requirement in a spec
+(`FR-xxx`) needs a test whose title carries its tag, e.g. `[001/FR-012]`. `npm install` enables a pre-push hook
+that runs `npm run check`; GitHub Actions runs the same gate on every push and pull request.
 
 ## License
 

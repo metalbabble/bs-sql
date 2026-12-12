@@ -72,6 +72,23 @@ personal tool.
 
 **Rationale**: a minimal tool earns trust by being explicit about what it does not do.
 
+### VI. Tested Behavior (NON-NEGOTIABLE)
+
+- Every source file under `src/` and `scripts/` MUST have 100% statement, branch, function and line
+  coverage, enforced per file by `npm run test:coverage`. Thresholds MUST NOT be lowered.
+- Every functional requirement in a spec MUST be covered by at least one automated test whose title
+  carries the tag `[<spec-id>/FR-xxx]` (e.g. `[001/FR-012]`), enforced by `npm run check:specs`.
+  A requirement that genuinely cannot be automated is marked `[manual]` in the spec, with how it is
+  verified.
+- New behavior is test-first: tests for a user story are written, and fail, before its implementation.
+- Prefer removing unreachable defensive code to excluding it. A coverage exclusion
+  (`v8 ignore`) MUST carry an inline reason and be called out in review.
+- Tests exercise real behavior through public interfaces; only process and I/O boundaries (Electron,
+  the `mssql` driver, the Azure CLI, Monaco, `window.bsSql`) are replaced with fakes.
+
+**Rationale**: bs-sql generates and runs SQL against real databases; regressions are costly, and
+complete, requirement-linked tests are what make spec-driven changes safe to ship.
+
 ## Technical Constraints
 
 - **Stack**: Electron + electron-vite, React 19, TypeScript (strict), Monaco editor, `mssql`
@@ -94,15 +111,20 @@ personal tool.
   fixes and refactors that do not change behavior MAY skip the spec workflow.
 - **Baseline**: `specs/001-baseline/` records the product as it existed when Spec Kit was adopted.
   New specs SHOULD reference the baseline requirement IDs (e.g. "extends FR-012") they change.
-- **Gates** for every change:
-  1. `npm run typecheck` MUST pass.
-  2. `npm run build` MUST succeed.
-  3. The change MUST be verified manually against a real SQL Server or Azure SQL instance, following
+- **Gates** for every change, all run by `npm run check` (and by the pre-push hook and CI):
+  1. `npm run typecheck` MUST pass (application code, tests and scripts).
+  2. `npm run test:coverage` MUST pass with 100% per-file coverage (Principle VI).
+  3. `npm run check:specs` MUST pass: every enforced requirement has a tagged test.
+  4. `npm run build` MUST succeed.
+  5. The change MUST be verified manually against a real SQL Server or Azure SQL instance, following
      the feature's `quickstart.md` when one exists.
-  4. `README.md` MUST be updated for user-visible behavior (Principle V).
-- **Testing**: the project currently has no automated test suite. Pure logic (batch splitting,
-  connection string parsing, SQL generation in `sqlgen.ts`) is the first candidate for unit tests;
-  a plan that introduces a test runner MUST keep it lightweight and dev-only.
+  6. `README.md` MUST be updated for user-visible behavior (Principle V).
+- **Testing**: Vitest with v8 coverage. Main-process and script tests run in Node; renderer tests run
+  in jsdom with Testing Library. Template overrides in `.specify/templates/overrides/` make tests a required
+  part of every spec and task list. A spec's requirements are enforced once its **Status** leaves `Draft`;
+  a Draft spec whose `tasks.md` is fully checked off fails the check until it is marked `Implemented`.
+- **Bug fixes** MUST include a regression test that fails without the fix, even when they skip the
+  spec workflow.
 
 ## Governance
 
@@ -113,5 +135,6 @@ personal tool.
   MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding
   guidance, PATCH for clarifications.
 - `CLAUDE.md` provides runtime guidance for coding agents and MUST stay consistent with this file.
+- Changing coverage thresholds, the spec traceability rules or the CI gates is a constitution amendment.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 1.1.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12

@@ -6,6 +6,8 @@
 
 **Status**: Implemented (baseline): documents the product as of commit `951433a`
 
+**Tests**: Required (Constitution Principle VI). Each requirement is covered by tests tagged `[001/FR-xxx]`.
+
 **Input**: Retroactive specification of the existing application, written when Spec Kit was adopted.
 Future specs build on it and cite its requirement IDs (e.g. "changes FR-021").
 

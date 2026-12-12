@@ -7,26 +7,41 @@ Minimal SSMS-flavored SQL Server client: Electron + React + TypeScript + Monaco,
 This project is driven by [Spec Kit](https://github.com/github/spec-kit). Read these first:
 
 - `.specify/memory/constitution.md`: non-negotiable project principles (review-before-write,
-  secure by default, typed IPC boundary, minimal/SSMS-familiar, honest limits). Plans must pass its
+  secure by default, typed IPC boundary, minimal/SSMS-familiar, honest limits, tested behavior). Plans must pass its
   Constitution Check.
 - `specs/001-baseline/spec.md`: what the app does today (requirement IDs FR-xxx to reference).
+- `.specify/templates/overrides/`: project overrides that make tests required in every spec and tasks.md.
 - `specs/001-baseline/plan.md`: how it is built (architecture, key design decisions, IPC checklist).
 
 Workflow for new features or behavior changes:
 `/speckit-specify` → (`/speckit-clarify`) → `/speckit-plan` → `/speckit-tasks` → (`/speckit-analyze`)
 → `/speckit-implement`. Specs go in `specs/NNN-short-name/` (sequential numbering). Small bug fixes
-and pure refactors may skip the workflow.
+and pure refactors may skip the workflow (but not the tests). When a feature is finished, set its spec's
+**Status** to `Implemented`; from then on `npm run check:specs` enforces its requirement tags.
 
 ## Commands
 
 ```bash
-npm run dev         # dev mode with hot reload
-npm run typecheck   # must pass for every change
-npm run build       # must succeed for every change
-npm run dist        # package installers into dist/
+npm run dev            # dev mode with hot reload
+npm test               # run all tests once (npm run test:watch while developing)
+npm run test:coverage  # tests + 100% per-file coverage gate (HTML report in coverage/)
+npm run check:specs    # every spec requirement FR-xxx has a test tagged [NNN/FR-xxx]
+npm run check          # typecheck + coverage + spec check + build: the gate CI and the pre-push hook run
+npm run dist           # npm run check, then package installers into dist/
 ```
 
-There is no automated test suite; verify against a real SQL Server / Azure SQL instance.
+## Testing (Constitution Principle VI: non-negotiable)
+
+- 100% statement/branch/function/line coverage **per file** for `src/**` and `scripts/*.mjs`. Never lower the
+  thresholds in `vitest.config.mts`. Prefer deleting unreachable defensive code over `/* v8 ignore */`; any
+  ignore needs an inline `-- reason`.
+- Tag tests with the requirements they verify: `it('splits on GO [001/FR-012]', ...)`. Unknown tags fail the check.
+- Write tests first for new behavior; every bug fix gets a regression test.
+- Layout: `tests/main/*.test.ts` (node; fake `mssql`, `electron`, `child_process`, `@azure/identity` via `vi.mock`),
+  `tests/preload/`, `tests/renderer/**/*.test.tsx` (jsdom; `window.bsSql` mocked in `tests/renderer/setup.ts`,
+  Monaco replaced by `tests/renderer/fakes/`), `scripts/__tests__/`.
+- Module state in main-process code: load it fresh per test with `vi.resetModules()` + dynamic `import()`.
+- Still verify against a real SQL Server / Azure SQL instance before calling a feature done.
 
 ## Rules of thumb
 

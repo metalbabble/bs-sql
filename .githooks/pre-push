@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs the same quality gate as CI before anything leaves this machine:
+# typecheck, tests with 100% coverage, spec-requirement traceability, production build.
+# Installed by `npm install` (scripts/install-hooks.mjs). Emergency bypass: git push --no-verify
+set -e
+echo "pre-push: npm run check"
+npm run check --silent

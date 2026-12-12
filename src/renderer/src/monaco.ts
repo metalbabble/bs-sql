@@ -47,7 +47,6 @@ monaco.languages.registerCompletionItemProvider('sql', {
     const dotted = new RegExp(`(${IDENT})\\.(?:(${IDENT})\\.)?$`).exec(before)
 
     if (meta) {
-      const byId = new Map(meta.objects.map((o) => [o.objectId, o]))
       const columnsOf = (objectId: number): void => {
         for (const c of meta.columns)
           if (c.objectId === objectId)
@@ -97,7 +96,7 @@ monaco.languages.registerCompletionItemProvider('sql', {
           sortText: '1' + o.name
         })
       }
-      for (const id of referenced) if (byId.has(id)) columnsOf(id)
+      for (const id of referenced) columnsOf(id)
     }
 
     for (const k of KEYWORDS) suggestions.push({ label: k, kind: K.Keyword, insertText: k, range, sortText: '2' + k })

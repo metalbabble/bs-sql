@@ -211,15 +211,14 @@ export default function ObjectExplorer({ profiles, actions }: Props) {
       if (!dOpen) continue
       const ms = metaState[`${p.id}|${db}`]
       const meta = getMeta(p.id, db)
-      if (ms === 'loading' || (!meta && !ms)) {
-        out.push(<div key={dk + ':l'} className="tree-msg" style={{ paddingLeft: 48 }}>Loading…</div>)
-        continue
-      }
-      if (ms) {
+      if (ms && ms !== 'loading') {
         out.push(<div key={dk + ':e'} className="tree-msg err" style={{ paddingLeft: 48 }}>{ms}</div>)
         continue
       }
-      if (!meta) continue
+      if (ms === 'loading' || !meta) {
+        out.push(<div key={dk + ':l'} className="tree-msg" style={{ paddingLeft: 48 }}>Loading…</div>)
+        continue
+      }
       for (const folder of FOLDERS) {
         const fk = `f:${p.id}|${db}|${folder.key}`
         const objs = meta.objects.filter(

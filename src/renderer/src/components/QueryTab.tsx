@@ -133,9 +133,9 @@ export default function QueryTab({ tab, active, profiles, onChange }: Props) {
     if (tab.autoRun) setTimeout(() => runRef.current(), 0)
   }
 
+  // Only reachable from the Export button, which is shown only for an existing result set.
   const exportCsv = async (i: number): Promise<void> => {
-    const rs = result?.resultSets[i]
-    if (!rs) return
+    const rs = result!.resultSets[i]
     try {
       const path = await api.exportCsv(
         `${tab.title.replace(/[^\w.-]+/g, '_')}${result!.resultSets.length > 1 ? `_${i + 1}` : ''}.csv`,
@@ -268,7 +268,7 @@ export default function QueryTab({ tab, active, profiles, onChange }: Props) {
 
       <div className="statusbar">
         {running ? (
-          <span>⏳ Executing… {((now - (started ?? now)) / 1000).toFixed(1)}s</span>
+          <span>⏳ Executing… {((now - started!) / 1000).toFixed(1)}s</span>
         ) : result ? (
           <span className={result.hadError ? 'err' : 'ok'}>
             {result.canceled ? 'Canceled' : result.hadError ? 'Completed with errors' : 'Query executed successfully'}

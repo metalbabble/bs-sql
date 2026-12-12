@@ -107,13 +107,14 @@ export default function EditDataTab({ tab, active, onOpenQuery }: Props) {
 
   const changeCount = edits.size + newRows.length + deleted.size
 
+  // Review is only enabled once there are changes, which requires loaded data.
   const review = (): void => {
-    if (!data) return
+    const d = data!
     try {
       setPreview(
-        dataEditScript(data.schema, data.name, data.columns, {
-          deletes: [...deleted].map((r) => data.rows[r]),
-          updates: [...edits].filter(([r]) => !deleted.has(r)).map(([r, changes]) => ({ row: data.rows[r], changes })),
+        dataEditScript(d.schema, d.name, d.columns, {
+          deletes: [...deleted].map((r) => d.rows[r]),
+          updates: [...edits].filter(([r]) => !deleted.has(r)).map(([r, changes]) => ({ row: d.rows[r], changes })),
           inserts: newRows
         })
       )

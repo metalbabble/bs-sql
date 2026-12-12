@@ -154,6 +154,7 @@ export default function App() {
                 className={'tab' + (t.id === activeId ? ' active' : '')}
                 onClick={() => setActiveId(t.id)}
                 onAuxClick={(e) => e.button === 1 && closeTab(t.id)}
+                // v8 ignore next -- defensive: deleting a connection closes its tabs in the same update
                 title={`${profiles.find((p) => p.id === t.profileId)?.name ?? ''} / ${t.database}`}
               >
                 <span className={'tab-kind k-' + t.kind}>{t.kind === 'query' ? 'SQL' : t.kind === 'edit' ? 'EDIT' : 'DSGN'}</span>

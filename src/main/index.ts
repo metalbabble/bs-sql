@@ -84,7 +84,7 @@ function registerIpc(): void {
   h('export:csv', async (defaultName: string, columns: string[], rows: CellValue[][]) => {
     const win = BrowserWindow.getFocusedWindow()
     const opts = { defaultPath: defaultName, filters: [{ name: 'CSV', extensions: ['csv'] }] }
-    const res = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts)
+    const res = await (win ? dialog.showSaveDialog(win, opts) : dialog.showSaveDialog(opts))
     if (res.canceled || !res.filePath) return null
     const lines = [columns.map(csvCell).join(',')]
     for (const r of rows) lines.push(r.map(csvCell).join(','))

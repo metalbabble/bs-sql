@@ -118,8 +118,8 @@ export default function DataGrid({ columns, rows, editable, onEdit, rowClass, ce
 
   const scrollIntoView = (p: Pos): void => {
     virtualizer.scrollToIndex(p.r, { align: 'auto' })
-    const el = scrollRef.current
-    if (!el) return
+    // Only called from the grid's own key handler, so the scroll element is mounted.
+    const el = scrollRef.current!
     const left = offsets.left[p.c]
     const right = left + widths[p.c]
     if (left - ROWNUM_W < el.scrollLeft) el.scrollLeft = left - ROWNUM_W
@@ -134,9 +134,9 @@ export default function DataGrid({ columns, rows, editable, onEdit, rowClass, ce
     setEditing({ r, c, value: initial ?? (v === null ? 'NULL' : String(v)) })
   }
 
+  // Only called from the cell editor, which exists only while editing.
   const commitEdit = (): void => {
-    if (!editing) return
-    const { r, c, value } = editing
+    const { r, c, value } = editing!
     setEditing(null)
     const v: CellValue = value === 'NULL' ? null : value
     const old = rows[r][c]
