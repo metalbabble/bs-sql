@@ -36,7 +36,9 @@ npm test           # unit + component tests (Vitest)
 npm run check      # everything CI checks: typecheck, 100% coverage, spec traceability, build
 ```
 
-Shortcuts: **F5**, **Ctrl/Cmd+Enter** or **Ctrl/Cmd+E** executes (the selection only, if there is one). **Ctrl/Cmd+N** opens a new query. **Ctrl/Cmd+W** closes the tab.
+In VS Code, **F5** runs **Run bs-sql (dev)** from `.vscode/launch.json`: the same `electron-vite dev`, with breakpoints in the main process. To debug the renderer as well, pick **Run bs-sql (dev) + debug renderer** in Run and Debug.
+
+App shortcuts: **F5**, **Ctrl/Cmd+Enter** or **Ctrl/Cmd+E** executes (the selection only, if there is one). **Ctrl/Cmd+N** opens a new query. **Ctrl/Cmd+W** closes the tab.
 
 ## Notes and limitations
 

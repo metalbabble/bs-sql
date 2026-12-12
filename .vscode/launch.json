@@ -1,0 +1,40 @@
+{
+  // F5 runs the first configuration (or the last one picked in Run and Debug).
+  // Both start `electron-vite dev` (same as `npm run dev`) with source maps, so breakpoints in src/ bind.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run bs-sql (dev)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron-vite",
+      "windows": {
+        "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron-vite.cmd"
+      },
+      "runtimeArgs": ["dev", "--sourcemap"],
+      "env": {
+        "REMOTE_DEBUGGING_PORT": "9222"
+      },
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Attach to Renderer",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/src/renderer",
+      "timeout": 60000,
+      "presentation": { "hidden": true }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run bs-sql (dev) + debug renderer",
+      "configurations": ["Run bs-sql (dev)", "Attach to Renderer"],
+      "stopAll": true
+    }
+  ]
+}
